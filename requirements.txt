@@ -1,0 +1,14 @@
+# ACCatk POS Next.js Dependencies
+# Catatan: Proyek ini menggunakan Node.js. 
+# Instalasi utama dilakukan via 'npm install' membaca package.json.
+# Berikut adalah daftar pustaka utama yang dibutuhkan:
+
+next==14.2.3
+react==18.x
+react-dom==18.x
+@supabase/supabase-js==2.42.0
+
+# Dev Dependencies (Build Tools & Styling)
+tailwindcss==3.4.1
+postcss==8.x
+autoprefixer==10.4.19

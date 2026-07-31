@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+.pulse-qty { animation: pulse-subtle 0.3s ease-in-out; }
+
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animated-gradient {
+  background: linear-gradient(-45deg, #0f172a, #1e3a8a, #3b82f6, #020617);
+  background-size: 400% 400%;
+  animation: gradient-bg 15s ease infinite;
+}
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+.animate-blob { animation: blob 7s infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+
+/* Tambahkan di baris paling bawah globals.css */
+
+@media print {
+  @page {
+    margin: 0;
+    size: 58mm auto; /* Standar kertas printer kasir thermal */
+  }
+  
+  body * {
+    visibility: hidden; /* Sembunyikan seluruh UI aplikasi */
+  }
+  
+  #printable-receipt, #printable-receipt * {
+    visibility: visible; /* Hanya tampilkan area struk */
+  }
+  
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm; /* Kunci lebar struk */
+    padding: 2mm;
+    margin: 0;
+    background: white;
+    color: black;
+    border: none;
+  }
+  
+  /* Sembunyikan tombol-tombol saat dicetak */
+  .no-print {
+    display: none !important;
+  }
+}
